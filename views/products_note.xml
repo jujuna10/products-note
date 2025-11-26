@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="notes_view" model="ir.ui.view">
+        <field name="name">notes.list</field>
+        <field name="model">product.note</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="product_id" />
+                <field name="note" />
+                <field name="date_created" />
+                <field name="user_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_notes_form" model="ir.ui.view">
+        <field name="name">notes.form</field>
+        <field name="model">product.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="product_id" readonly="1" />
+                        <field name="note" />
+                        <field name="date_created" readonly="1" />
+                        <field name="user_id" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="notes_action" model="ir.actions.act_window">
+        <field name="name">Notes</field>
+        <field name="res_model">product.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_notes" name="Products Notes" parent="stock.menu_stock_root" action="notes_action"/>
+</odoo>
